@@ -1,0 +1,12 @@
+{
+  "name": "Fractal Explorer",
+  "short_name": "Fractal",
+  "description": "Interactive WebGL2 fractal explorer — Mandelbrot, Julia, Burning Ship, Tricorn",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

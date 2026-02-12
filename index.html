@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Fractal Explorer</title>
+  <meta name="description" content="Interactive WebGL2 fractal explorer — Mandelbrot, Julia, Burning Ship, Tricorn">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <!-- Coordinates / zoom info -->
+  <div id="info">
+    <span id="info-coords"></span>
+    <span id="info-zoom"></span>
+    <span id="info-fps"></span>
+  </div>
+
+  <!-- Controls -->
+  <div id="controls" class="collapsed">
+    <button id="btn-toggle" aria-label="Settings">⚙️</button>
+    <div id="panel">
+      <h3>Fractal Explorer</h3>
+
+      <div class="group">
+        <label for="sel-type">Type</label>
+        <select id="sel-type">
+          <option value="0">Mandelbrot</option>
+          <option value="1">Julia Set</option>
+          <option value="2">Burning Ship</option>
+          <option value="3">Tricorn</option>
+        </select>
+      </div>
+
+      <div class="group">
+        <label for="sel-preset">Explore</label>
+        <select id="sel-preset">
+          <option value="">— choose —</option>
+        </select>
+      </div>
+
+      <div class="group julia-only" hidden>
+        <label>Julia C = <span id="julia-display">-0.727 + 0.189i</span></label>
+        <label class="range-label">Re <input type="range" id="julia-re" min="-2" max="2" step="0.001" value="-0.7269"></label>
+        <label class="range-label">Im <input type="range" id="julia-im" min="-2" max="2" step="0.001" value="0.1889"></label>
+        <button id="btn-julia-anim">▶ Animate</button>
+      </div>
+
+      <div class="group">
+        <label>Iterations: <span id="iter-val">256</span></label>
+        <input type="range" id="rng-iter" min="32" max="2048" step="32" value="256">
+      </div>
+
+      <div class="group">
+        <label for="sel-palette">Palette</label>
+        <select id="sel-palette">
+          <option value="classic">Classic</option>
+          <option value="fire">Fire</option>
+          <option value="ocean">Ocean</option>
+          <option value="neon">Electric</option>
+          <option value="pastel">Pastel</option>
+          <option value="grayscale">Grayscale</option>
+          <option value="rainbow">Rainbow</option>
+          <option value="ice">Ice</option>
+        </select>
+      </div>
+
+      <div class="group">
+        <label>Color Offset: <span id="offset-val">0.00</span></label>
+        <input type="range" id="rng-offset" min="0" max="1" step="0.005" value="0">
+      </div>
+
+      <div class="group">
+        <label>Color Density: <span id="density-val">0.020</span></label>
+        <input type="range" id="rng-density" min="0.002" max="0.1" step="0.001" value="0.02">
+      </div>
+
+      <div class="group checks">
+        <label><input type="checkbox" id="chk-smooth" checked> Smooth coloring</label>
+        <label><input type="checkbox" id="chk-cross"> Crosshair</label>
+      </div>
+
+      <div class="btns">
+        <button id="btn-reset">🏠 Reset</button>
+        <button id="btn-screenshot">📷 Save</button>
+        <button id="btn-share">🔗 Share</button>
+      </div>
+      <div class="btns">
+        <button id="btn-fs">⛶ Fullscreen</button>
+      </div>
+
+      <p class="hint">Scroll to zoom · Drag to pan · R reset · S save · F fullscreen</p>
+    </div>
+  </div>
+
+  <!-- Crosshair overlay -->
+  <div id="crosshair" hidden>
+    <div class="ch ch-h"></div>
+    <div class="ch ch-v"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
